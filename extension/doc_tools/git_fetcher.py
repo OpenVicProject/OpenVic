@@ -10,7 +10,7 @@ from typing import Any
 
 REPO_OWNER_DEFAULT: str = "godotengine"
 REPO_NAME_DEFAULT: str = "godot"
-REF_DEFAULT: str = "4.7-stable"
+REF_DEFAULT: str = "4.8-stable"
 GIT_REPO_TEMPLATE_DEFAULT: str = "https://github.com/{repo_owner}/{repo_name}"
 CACHE_PATH_DEFAULT: str = "extension/doc_tools/cache/engine"
 

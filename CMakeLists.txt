@@ -25,14 +25,14 @@ endif()
 option(OPENVIC_USE_PCH "Precompile openvic-extension/pch.hpp" ON)
 
 # godot-cpp requires at minimum GODOTCPP_DEFAULT_API_VERSION to be set
-set(GODOTCPP_DEFAULT_API_VERSION "4.7")
+set(GODOTCPP_DEFAULT_API_VERSION "4.8")
 
 # godot-cpp builds with its own flag setup; the OpenVic base flags apply only
 # to what follows, so this fetch stays BEFORE openvic_setup_base_flags().
 openvic_declare_dep(godotcpp
     REPO godotengine/godot-cpp
-    SHA 101ae38034304346a46ea9ea84ae156d3e860496
-    SHA256 1ad3aaf5640bdc53814c5ec920e21cbfd061158e6253491515f4dde92222c974
+    SHA 8f5fd84de8d5f533c5f72bb438e9e5cb8b029137
+    SHA256 a4b9aff424621fde60f28246a3ecdd480d82f5ddd80b77d3325848fc58aa99f4
 )
 FetchContent_MakeAvailable(godotcpp)
 
