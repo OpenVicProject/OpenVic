@@ -71,7 +71,7 @@ jobs:
           echo "release-name=$RELEASE_NAME" >> "$GITHUB_OUTPUT"
 
       - name: Install APT dependencies
-        uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
+        uses: awalsh128/cache-apt-pkgs-action@9b0ebd2696a96af6cadc7d8863f1facc97353a82 # v2.0.4
         with:
           packages: libxml2-utils
 
