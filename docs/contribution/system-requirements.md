@@ -87,4 +87,4 @@ brew install cmake ninja
 sudo port install cmake ninja
 ```
 
-Credit: [Godot Docs](https://docs.godotengine.org/en/stable/contributing/development/compiling/index.html)
+Credit: [Godot Docs](https://docs.godotengine.org/en/stable/engine_details/development/compiling/index.html)
