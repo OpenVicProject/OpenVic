@@ -1,0 +1,40 @@
+name: 🍎 macOS Build
+
+on:
+  workflow_call:
+    inputs:
+      name: { required: true, type: string }
+      identifier: { required: true, type: string }
+      preset: { required: true, type: string }
+      configuration: { required: true, type: string }
+      sha: { required: true, type: string }
+  workflow_dispatch:
+    inputs:
+      name: { required: true, type: string }
+      identifier: { required: true, type: string }
+      preset: { required: true, type: string }
+      configuration: { required: true, type: string }
+      sha: { required: true, type: string }
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ inputs.name }}
+    runs-on: macos-latest
+    timeout-minutes: 40 # backstop only; the orchestrator usually cancels first
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+          ref: ${{ inputs.sha }}
+
+      - name: Build
+        uses: ./.github/actions/openvic-build
+        with:
+          identifier: ${{ inputs.identifier }}
+          preset: ${{ inputs.preset }}
+          configuration: ${{ inputs.configuration }}

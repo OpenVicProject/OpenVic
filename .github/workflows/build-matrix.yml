@@ -32,24 +32,6 @@ jobs:
             preset: windows-x64-editor
             configuration: RelWithDebInfo
 
-          - identifier: macos-debug
-            os: macos-latest
-            name: 🍎 macOS (universal) Debug
-            preset: macos-universal-template_debug
-            configuration: Debug
-
-          - identifier: macos-release
-            os: macos-latest
-            name: 🍎 macOS (universal) Release
-            preset: macos-universal-template_release
-            configuration: Release
-
-          - identifier: macos-editor
-            os: macos-latest
-            name: 🍎 macOS (universal) Editor
-            preset: macos-universal-editor
-            configuration: RelWithDebInfo
-
           - identifier: linux-debug
             os: ubuntu-24.04
             name: 🐧 Linux Debug
@@ -81,3 +63,104 @@ jobs:
           identifier: ${{ matrix.identifier }}
           preset: ${{ matrix.preset }}
           configuration: ${{ matrix.configuration }}
+
+  build-mac-matrix:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write # needed to dispatch workflows
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - identifier: macos-debug
+            name: 🍎 macOS (universal) Debug
+            preset: macos-universal-template_debug
+            configuration: Debug
+
+          - identifier: macos-release
+            name: 🍎 macOS (universal) Release
+            preset: macos-universal-template_release
+            configuration: Release
+
+          - identifier: macos-editor
+            name: 🍎 macOS (universal) Editor
+            preset: macos-universal-editor
+            configuration: RelWithDebInfo
+
+    steps:
+      - name: Watch for macOS runner
+        timeout-minutes: 60
+        continue-on-error: true
+        env:
+          MACOS_DISPATCH_TOKEN: ${{ secrets.MACOS_DISPATCH_TOKEN }}
+          GH_TOKEN: ${{ secrets.MACOS_DISPATCH_TOKEN || github.token }}
+          MATRIX_IDENTIFIER: ${{ matrix.identifier }}
+          MATRIX_NAME: ${{ matrix.name }}
+          MATRIX_PRESET: ${{ matrix.preset }}
+          MATRIX_CONFIGURATION: ${{ matrix.configuration }}
+          PR_REPO_FULLNAME: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            # For PRs we prefer the head SHA (works for same-repo PRs)
+            BRANCH="$GITHUB_HEAD_REF"
+            IS_FORK="$([[ "$PR_REPO_FULLNAME" != "$GITHUB_REPOSITORY" ]] && echo true || echo false)"
+          else
+            # push or workflow_dispatch
+            BRANCH="$GITHUB_REF_NAME"
+            IS_FORK="false"
+          fi
+
+          echo "MATRIX_IDENTIFIER     : $MATRIX_IDENTIFIER"
+          echo "MATRIX_NAME           : $MATRIX_NAME"
+          echo "MATRIX_PRESET         : $MATRIX_PRESET"
+          echo "MATRIX_CONFIGURATION  : $MATRIX_CONFIGURATION"
+          echo "PR_REPO_FULLNAME      : $PR_REPO_FULLNAME"
+          echo "GITHUB_EVENT_NAME     : $GITHUB_EVENT_NAME"
+          echo "GITHUB_SHA            : $GITHUB_SHA"
+          echo "BRANCH                : $BRANCH"
+          echo "IS_FORK               : $IS_FORK"
+
+          if [[ "$IS_FORK" == "true" && "$MACOS_DISPATCH_TOKEN" == "" ]]; then
+            echo "::warning::Fork PR detected and no MACOS_DISPATCH_TOKEN secret present."
+            echo "GITHUB_TOKEN cannot dispatch workflows in the base repository from a fork PR."
+            echo "Skipping macOS child dispatch. Orchestrator will still succeed."
+            exit 0
+          fi
+
+          echo "Dispatching child for $MATRIX_NAME"
+
+          RUN_ID=$(gh workflow run mac-build.yml \
+            --repo $GITHUB_REPOSITORY \
+            --ref $BRANCH \
+            -f identifier="$MATRIX_IDENTIFIER"\
+            -f name="$MATRIX_NAME" \
+            -f preset="$MATRIX_PRESET" \
+            -f configuration="$MATRIX_CONFIGURATION" \
+            -f sha="$GITHUB_SHA"\
+            | grep -oE 'actions/runs/[0-9]+' | grep -oE '[0-9]+' | tail -1)
+
+          if [[ -z "$RUN_ID" ]]; then
+            echo "::error::Could not extract run ID from output - cannot watch run."
+            exit 0
+          fi
+
+          sleep 20s
+
+          echo "Dispatch run $RUN_ID."
+          echo "Waiting for the child to finish…"
+
+          if ! gh run watch --repo $GITHUB_REPOSITORY "$RUN_ID" --exit-status --interval 20; then
+            exit 1
+          fi
+
+          gh run download --repo $GITHUB_REPOSITORY -D "./artifacts" "$RUN_ID"
+
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          if-no-files-found: ignore
+          name: ${{ github.event.repository.name }}-${{ matrix.identifier }}-extension
+          path: |
+            ${{ github.workspace }}/artifacts/${{ github.event.repository.name }}-${{ matrix.identifier }}-extension

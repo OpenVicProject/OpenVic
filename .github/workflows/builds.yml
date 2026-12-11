@@ -71,6 +71,7 @@ jobs:
     needs: static-checks-builds
     if: needs.static-checks-builds.outputs.sources-changed == 'true' || github.event_name != 'pull_request'
     permissions:
+      actions: write
       contents: read
     uses: ./.github/workflows/build-matrix.yml
 
