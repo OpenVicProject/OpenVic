@@ -28,7 +28,7 @@ runs:
   steps:
     - name: Install ccache and restore cache
       if: inputs.enable-cache == 'true'
-      uses: hendrikmuhs/ccache-action@d62db5f07c26379fc4b4e0916f098a92573c3b03 # v1.2.23
+      uses: Spartan322/ccache-action@dcfe8cbb65255dc8266d2cea3c9e9862d2c242ba # v1.2.27
       with:
         # Disables sporadic job summary behavior
         job-summary:
