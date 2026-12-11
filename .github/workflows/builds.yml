@@ -24,6 +24,7 @@ jobs:
       godot-executable-url: ${{ steps.godot-env.outputs.godot-linux-url }}
       godot-templates-url: ${{ steps.godot-env.outputs.godot-template-url }}
       godot-version: ${{ steps.godot-env.outputs.godot-version }}
+      godot-version-type: ${{ steps.godot-env.outputs.godot-version-type }}
     steps:
       - name: Checkout project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -132,8 +133,8 @@ jobs:
         uses: godot-gdunit-labs/gdUnit4-action@379a0b1e41f07246c3d58b7e253bc4f1b90094c9 # v1.4.3
         with:
           version: installed
-          # TODO: separate version and status
           godot-version: ${{ needs.static-checks-builds.outputs.godot-version }}
+          godot-status: ${{ needs.static-checks-builds.outputs.godot-version-type }}
           paths: 'res://tests'
           project_dir: './game/'
           arguments: ${{ runner.debug && '--verbose' || '' }}
