@@ -42,6 +42,25 @@ runs:
         pattern: ${{ github.event.repository.name }}-*-extension
         merge-multiple: true
 
+    - name: Check for macOS dylib file
+      id: dylib_check
+      shell: bash
+      env:
+        INPUTS_EXPORT_DEBUG: ${{ inputs.export-debug }}
+      run: |
+        if [[ "INPUTS_EXPORT_DEBUG" == true ]]; then
+          FILE=(game/bin/openvic/*.macos.template_debug.dylib)
+        else
+          FILE=(game/bin/openvic/*.macos.template_release.dylib)
+        fi
+
+        DYLIB_FILE_EXISTS="$([[ -f "$FILE" ]] && echo 1 || echo 0)"
+        if [[ $DYLIB_FILE_EXISTS == 1 ]]; then
+          echo "::notice::$FILE found, will export macOS project."
+        fi
+
+        echo "dylib-file-exists=$DYLIB_FILE_EXISTS" >> $GITHUB_OUTPUT
+
     - name: Export game project
       id: export_game
       uses: Spartan322/godot-export@385faf3b35630a777cb44b8436a09fa0c5632dea
@@ -54,6 +73,21 @@ runs:
         archive_output: ${{ inputs.archive-output == 'true' }}
         cache: true
         relative_export_path: ${{ inputs.relative-export-path }}
+        presets_to_export: Linux/X11 x86_64, Windows Desktop
+
+    - name: Optionally Export macOS game project
+      uses: Spartan322/godot-export@385faf3b35630a777cb44b8436a09fa0c5632dea
+      if: steps.dylib_check.outputs.dylib-file-exists == 1
+      with:
+        godot_executable_download_url: ${{ inputs.godot-executable-url }}
+        godot_export_templates_download_url: ${{ inputs.godot-templates-url }}
+        relative_project_path: ./game
+        export_as_pack: ${{ inputs.export-as-pack == 'true' }}
+        export_debug: ${{ inputs.export-debug == 'true' }}
+        archive_output: ${{ inputs.archive-output == 'true' }}
+        cache: true
+        relative_export_path: ${{ inputs.relative-export-path }}
+        presets_to_export: MacOS
 
     - name: Move pck file
       if: inputs.export-debug == 'true' && inputs.export-as-pack == 'true'
