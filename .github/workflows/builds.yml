@@ -132,6 +132,7 @@ jobs:
         uses: godot-gdunit-labs/gdUnit4-action@379a0b1e41f07246c3d58b7e253bc4f1b90094c9 # v1.4.3
         with:
           version: installed
+          # TODO: separate version and status
           godot-version: ${{ needs.static-checks-builds.outputs.godot-version }}
           paths: 'res://tests'
           project_dir: './game/'
