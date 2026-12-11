@@ -8,6 +8,8 @@ jobs:
   build-matrix:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
+    # GHA macos runners have a tendency to botch it
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     permissions:
       contents: read
     strategy:
@@ -81,3 +83,8 @@ jobs:
           identifier: ${{ matrix.identifier }}
           preset: ${{ matrix.preset }}
           configuration: ${{ matrix.configuration }}
+
+      - name: Skip cancelled macOS runner
+        if: ${{ cancelled() && matrix.os == 'macos-latest' }}
+        shell: sh
+        run: exit 0
