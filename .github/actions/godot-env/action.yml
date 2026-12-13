@@ -21,7 +21,13 @@ outputs:
     value: ${{ steps.variables.outputs.godot-template-url }}
   godot-version:
     description: The version of Godot
-    value: ${{ inputs.godot-version }}${{ inputs.godot-version-type != 'stable' && format('-{0}', inputs.godot-version-type) || '' }}
+    value: ${{ inputs.godot-version }}
+  godot-version-type:
+    description: The type/status for the Godot version
+    value: ${{ inputs.godot-version-type }}
+  godot-version-type-as-suffix:
+    description: The type/status as a suffix for the Godot version (empty if 'stable')
+    value: ${{ inputs.godot-version-type != 'stable' && format('-{0}', inputs.godot-version-type) || '' }}
   godot-api-version:
     description: The api_version to send to godot-cpp
     value: ${{ steps.variables.outputs.godot-api-version }}
