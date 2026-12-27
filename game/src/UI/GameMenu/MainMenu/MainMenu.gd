@@ -4,6 +4,7 @@ signal options_button_pressed
 signal new_game_button_pressed
 signal credits_button_pressed
 signal multiplayer_button_pressed
+signal mod_button_pressed
 signal continue_button_pressed
 
 @export
@@ -51,6 +52,10 @@ func _on_continue_button_pressed() -> void:
 func _on_multi_player_button_pressed() -> void:
 	print("Have fun with friends!")
 	multiplayer_button_pressed.emit()
+
+
+func _on_mod_button_pressed() -> void:
+	mod_button_pressed.emit()
 
 
 func _on_options_button_pressed() -> void:

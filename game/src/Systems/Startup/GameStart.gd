@@ -74,6 +74,14 @@ func _load_compatibility_mode() -> void:
 
 	if GameSingleton.load_defines_compatibility_mode(ModSettings.get_load_list()) != OK:
 		push_error("Errors loading game defines!")
+		OS.alert(
+			tr(
+				"OpenVic encountered errors loading the selected mods or the base game data. " +
+				"The game may not work correctly, or may run without the selected mods. " +
+				"Check the mod selection in the Mods menu and the log for details."
+			),
+			tr("Failed to load mods or game data")
+		)
 
 	SoundSingleton.load_sounds()
 	SoundSingleton.load_music()

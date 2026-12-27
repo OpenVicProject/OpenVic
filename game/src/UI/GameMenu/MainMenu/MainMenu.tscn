@@ -80,21 +80,32 @@ editor_description = "UI-27"
 layout_mode = 2
 size_flags_horizontal = 3
 focus_neighbor_left = NodePath("../ContinueButton")
-focus_neighbor_right = NodePath("../OptionsButton")
-focus_next = NodePath("../OptionsButton")
+focus_neighbor_right = NodePath("../ModButton")
+focus_next = NodePath("../ModButton")
 focus_previous = NodePath("../ContinueButton")
 theme_type_variation = &"TitleButton"
 text = "Multiplayer"
+clip_text = true
+
+[node name="ModButton" type="Button" parent="MenuPanel/MenuList/ButtonListMargin/ButtonList"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../MultiplayerButton")
+focus_neighbor_right = NodePath("../OptionsButton")
+focus_next = NodePath("../OptionsButton")
+focus_previous = NodePath("../MultiplayerButton")
+theme_type_variation = &"TitleButton"
+text = "Mods"
 clip_text = true
 
 [node name="OptionsButton" type="Button" parent="MenuPanel/MenuList/ButtonListMargin/ButtonList" unique_id=1917354155]
 editor_description = "UI-5"
 layout_mode = 2
 size_flags_horizontal = 3
-focus_neighbor_left = NodePath("../MultiplayerButton")
+focus_neighbor_left = NodePath("../ModButton")
 focus_neighbor_right = NodePath("../CreditsButton")
 focus_next = NodePath("../CreditsButton")
-focus_previous = NodePath("../MultiplayerButton")
+focus_previous = NodePath("../ModButton")
 theme_type_variation = &"TitleButton"
 text = "Options"
 clip_text = true
@@ -139,6 +150,7 @@ layout_mode = 2
 [connection signal="visibility_changed" from="MenuPanel/MenuList/ButtonListMargin/ButtonList/NewGameButton" to="." method="_on_new_game_button_visibility_changed"]
 [connection signal="pressed" from="MenuPanel/MenuList/ButtonListMargin/ButtonList/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="MenuPanel/MenuList/ButtonListMargin/ButtonList/MultiplayerButton" to="." method="_on_multi_player_button_pressed"]
+[connection signal="pressed" from="MenuPanel/MenuList/ButtonListMargin/ButtonList/ModButton" to="." method="_on_mod_button_pressed"]
 [connection signal="pressed" from="MenuPanel/MenuList/ButtonListMargin/ButtonList/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="MenuPanel/MenuList/ButtonListMargin/ButtonList/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="MenuPanel/MenuList/ButtonListMargin/ButtonList/ExitButton" to="." method="_on_exit_button_pressed"]

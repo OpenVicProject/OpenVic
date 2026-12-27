@@ -89,6 +89,13 @@
 				Returns the localization key [String] of the mapmode with the specified [param index].
 			</description>
 		</method>
+		<method name="get_mod_dependency_list" qualifiers="const">
+			<return type="PackedStringArray" />
+			<param index="0" name="mod_identifier" type="String" />
+			<description>
+				Returns a [PackedStringArray] of the identifiers of every mod that the mod with the specified [param mod_identifier] depends on, directly or transitively. Dependencies that cannot be resolved, such as missing or cyclical dependencies, are logged as errors and omitted from the result.
+			</description>
+		</method>
 		<method name="get_mod_info" qualifiers="const">
 			<return type="Dictionary[]" />
 			<description>

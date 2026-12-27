@@ -59,6 +59,7 @@ void GameSingleton::_bind_methods() {
 	OV_BIND_METHOD(GameSingleton::lookup_file_path, { "path" });
 
 	OV_BIND_METHOD(GameSingleton::get_mod_info);
+	OV_BIND_METHOD(GameSingleton::get_mod_dependency_list, { "mod_identifier" });
 
 	OV_BIND_METHOD(GameSingleton::get_bookmark_info);
 	OV_BIND_METHOD(GameSingleton::setup_game, { "bookmark_index" });
@@ -160,6 +161,7 @@ TypedArray<Dictionary> GameSingleton::get_mod_info() const {
 	static const StringName identifier_key = "identifier";
 	static const StringName dependencies_key = "dependencies";
 	static const StringName is_loaded_key = "is_loaded";
+	static const StringName user_dir_key = "user_dir";
 
 	TypedArray<Dictionary> results;
 
@@ -180,10 +182,27 @@ TypedArray<Dictionary> GameSingleton::get_mod_info() const {
 		}();
 
 		mod_info_dictionary[is_loaded_key] = ranges::contains(loaded_mods, mod);
+
+		std::optional<std::string_view> const& user_dir = mod.get_user_dir();
+		mod_info_dictionary[user_dir_key] = user_dir.has_value() ? convert_to<String>(*user_dir) : String();
+
 		results.push_back(mod_info_dictionary);
 	}
 
 	return results;
+}
+
+PackedStringArray GameSingleton::get_mod_dependency_list(String const& mod_identifier) const {
+	Mod const* const mod_ptr = game_manager.get_mod_manager().get_mod_by_identifier(convert_to<std::string>(mod_identifier));
+	ERR_FAIL_NULL_V_MSG(mod_ptr, PackedStringArray(), "Mod \"" + mod_identifier + "\" not found!");
+
+	const vector_ordered_set<std::reference_wrapper<const Mod>> dependency_list = mod_ptr->generate_dependency_list();
+
+	PackedStringArray result;
+	for (std::reference_wrapper<const Mod> const& dependency : dependency_list) {
+		result.push_back(convert_to<String>(dependency.get().get_identifier()));
+	}
+	return result;
 }
 
 TypedArray<Dictionary> GameSingleton::get_bookmark_info() const {
