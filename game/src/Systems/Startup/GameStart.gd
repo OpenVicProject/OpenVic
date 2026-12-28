@@ -6,6 +6,8 @@ const GameMenuScene := preload("res://src/UI/GameMenu/GameMenu/GameMenu.tscn")
 @export_subgroup("Nodes")
 @export var loading_screen: LoadingScreen
 
+var _loading_complete := false
+
 
 func _enter_tree() -> void:
 	Keychain.keep_binding_check = func(action_name: StringName) -> bool:
@@ -23,6 +25,14 @@ func _ready() -> void:
 
 	await _setup_compatibility_mode_paths()
 	await loading_screen.start_loading_screen(_initialize_game)
+	set_process(true)
+
+
+func _process(_delta: float) -> void:
+	if not _loading_complete:
+		return
+	set_process(false)
+	get_tree().change_scene_to_packed(GameMenuScene)
 
 
 func _setup_compatibility_mode_paths() -> void:
@@ -116,8 +126,7 @@ func _initialize_game() -> void:
 	var end := Time.get_ticks_usec()
 	print("Loading took ", float(end - start) / 1_000_000, " seconds")
 
-	# change scene in a thread-safe way
-	get_tree().change_scene_to_packed.call_deferred(GameMenuScene)
+	_loading_complete = true
 
 
 func _on_splash_container_splash_end() -> void:
