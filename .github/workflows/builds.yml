@@ -114,6 +114,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: [static-checks-builds, build-master]
     name: 🧪 Run gdUnit4 unit tests
+    permissions:
+      actions: read
+      checks: write
+      contents: read
     steps:
       - name: Checkout project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
