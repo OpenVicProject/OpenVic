@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="ActorAttachment" inherits="Resource" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		An [ActorModel] attached to a named bone/node of another [ActorModel].
+	</brief_description>
+	<description>
+	</description>
+	<tutorials>
+	</tutorials>
+	<members>
+		<member name="model" type="ActorModel" setter="set_model" getter="get_model">
+		</member>
+		<member name="node_name" type="String" setter="set_node_name" getter="get_node_name" default="&quot;&quot;">
+		</member>
+	</members>
+</class>

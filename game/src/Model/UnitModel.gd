@@ -7,7 +7,45 @@ var anim_lib: AnimationLibrary = null
 var sub_units: Array[UnitModel]
 var meshes: Array[MeshInstance3D]
 
+static var _ground_shadow_texture: ImageTexture
+
+@export var ground_shadow_enabled: bool = false
+
+
+func _ready() -> void:
+	if ground_shadow_enabled:
+		_add_ground_shadow()
+
+
+func _add_ground_shadow() -> void:
+	if _ground_shadow_texture == null:
+		var shadow_image := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+		for y in 64:
+			for x in 64:
+				var distance: float = Vector2(x - 31.5, y - 31.5).length() / 32.0
+				var alpha: float = clampf(1.0 - distance, 0.0, 1.0)
+				shadow_image.set_pixel(x, y, Color(0.0, 0.0, 0.0, alpha * alpha * 0.5))
+		_ground_shadow_texture = ImageTexture.create_from_image(shadow_image)
+
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(1.4, 1.4)
+
+	var shadow := MeshInstance3D.new()
+	shadow.mesh = plane
+	shadow.position = Vector3(0.0, 0.02, 0.0)
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	var shadow_material := StandardMaterial3D.new()
+	shadow_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shadow_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shadow_material.albedo_texture = _ground_shadow_texture
+	shadow_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	shadow.material_override = shadow_material
+
+	add_child(shadow)
+
 # COLOUR VARIABLES
+
 
 @export_group("Colors")
 @export var primary_colour: Color:

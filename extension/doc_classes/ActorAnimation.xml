@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="ActorAnimation" inherits="Resource" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		A reference to a single XSM animation file used by an [ActorModel], plus the scroll speed used when the animation is played.
+	</brief_description>
+	<description>
+	</description>
+	<tutorials>
+	</tutorials>
+	<members>
+		<member name="file" type="String" setter="set_file" getter="get_file" default="&quot;&quot;">
+		</member>
+		<member name="scroll_time" type="float" setter="set_scroll_time" getter="get_scroll_time" default="0.0">
+		</member>
+	</members>
+</class>

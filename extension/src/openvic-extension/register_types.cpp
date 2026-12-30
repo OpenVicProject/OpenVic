@@ -1,6 +1,7 @@
 #include "register_types.hpp"
 
 #include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
 #include <godot_cpp/core/class_db.hpp>
 
 #include "openvic-extension/classes/GFXButtonStateTexture.hpp"
@@ -24,6 +25,12 @@
 #include "openvic-extension/classes/MapMesh.hpp"
 #include "openvic-extension/classes/resources/StyleBoxWithSound.hpp"
 #include "openvic-extension/core/register_core_types.hpp"
+#include "openvic-extension/model/format/ResourceFormatLoaderXAC.hpp"
+#include "openvic-extension/model/format/ResourceFormatLoaderXSM.hpp"
+#include "openvic-extension/model/info/ActorModel.hpp"
+#include "openvic-extension/model/info/BuildingInfo.hpp"
+#include "openvic-extension/model/info/UnitInfo.hpp"
+#include "openvic-extension/model/scene/XACModel.hpp"
 #include "openvic-extension/singletons/AssetManager.hpp"
 #include "openvic-extension/singletons/Checksum.hpp"
 #include "openvic-extension/singletons/CursorSingleton.hpp"
@@ -50,6 +57,8 @@ static ModelSingleton* _model_singleton = nullptr;
 static AssetManager* _asset_manager_singleton = nullptr;
 static SoundSingleton* _sound_singleton = nullptr;
 static PlayerSingleton* _player_singleton = nullptr;
+static Ref<ResourceFormatLoaderXSM> _resource_format_loader_xsm;
+static Ref<ResourceFormatLoaderXAC> _resource_format_loader_xac;
 
 void initialize_openvic_types(ModuleInitializationLevel p_level) {
 	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
@@ -57,6 +66,21 @@ void initialize_openvic_types(ModuleInitializationLevel p_level) {
 	}
 
 	register_core_types();
+
+	GDREGISTER_INTERNAL_CLASS(ResourceFormatLoaderXSM);
+	_resource_format_loader_xsm.instantiate();
+	ResourceLoader::get_singleton()->add_resource_format_loader(_resource_format_loader_xsm);
+
+	GDREGISTER_INTERNAL_CLASS(ResourceFormatLoaderXAC);
+	_resource_format_loader_xac.instantiate();
+	ResourceLoader::get_singleton()->add_resource_format_loader(_resource_format_loader_xac);
+
+	ClassDB::register_class<ActorAnimation>();
+	ClassDB::register_class<ActorAttachment>();
+	ClassDB::register_class<ActorModel>();
+	ClassDB::register_class<UnitInfo>();
+	ClassDB::register_class<BuildingInfo>();
+	ClassDB::register_class<XACModel>();
 
 	ClassDB::register_class<GitInfo>();
 	_git_info_singleton = memnew(GitInfo);
@@ -173,6 +197,12 @@ void uninitialize_openvic_types(ModuleInitializationLevel p_level) {
 
 	Engine::get_singleton()->unregister_singleton("PlayerSingleton");
 	memdelete(_player_singleton);
+
+	ResourceLoader::get_singleton()->remove_resource_format_loader(_resource_format_loader_xsm);
+	_resource_format_loader_xsm.unref();
+
+	ResourceLoader::get_singleton()->remove_resource_format_loader(_resource_format_loader_xac);
+	_resource_format_loader_xac.unref();
 
 	unregister_core_types();
 }

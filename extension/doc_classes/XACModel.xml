@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="XACModel" inherits="Resource" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		A cached XAC model: skinned geometry and materials built once per file, from which cheap node instances are generated for each unit or building placed on the map.
+	</brief_description>
+	<description>
+		Loaded through [ResourceLoader] from .xac files via the built-in XAC resource format loader,
+		which caches one [XACModel] per file. Mesh data is shared between all generated instances, so
+		placing a unit only costs the node tree, not geometry or materials.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="generate_node" qualifiers="const">
+			<return type="Node3D" />
+			<param index="0" name="force_unit_script" type="bool" default="false" />
+			<description>
+				Builds a fresh node tree for this model. The UnitModel script is attached when the model
+				has specular (unit color) materials, or when [param force_unit_script] is set.
+			</description>
+		</method>
+	</methods>
+</class>
