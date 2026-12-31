@@ -82,6 +82,7 @@ namespace OpenVic {
 		godot::String lookup_file_path(godot::String const& path) const;
 
 		godot::TypedArray<godot::Dictionary> get_mod_info() const;
+		godot::PackedStringArray get_mod_dependency_list(godot::String const& mod_identifier) const;
 
 		godot::TypedArray<godot::Dictionary> get_bookmark_info() const;
 

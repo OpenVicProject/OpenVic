@@ -7,8 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://btri1i0hkhdsh" path="res://src/UI/GameMenu/MultiplayerMenu/MultiplayerMenu.tscn" id="4_s7nkl"]
 [ext_resource type="PackedScene" uid="uid://cvl76duuym1wq" path="res://src/UI/Shared/MusicMenu/MusicMenu.tscn" id="6_lts1m"]
 [ext_resource type="PackedScene" uid="uid://coah5prguom4a" path="res://addons/quick_licenses/quick_licenses.tscn" id="7_mu3ov"]
+[ext_resource type="PackedScene" uid="uid://bh7otkxuf17sg" path="res://src/UI/GameMenu/ModMenu/ModMenu.tscn" id="8_mod1"]
 
-[node name="GameMenu" type="Control" unique_id=1509164618 node_paths=PackedStringArray("_main_menu", "_options_menu", "_multiplayer_menu", "_lobby_menu", "_credits_menu")]
+[node name="GameMenu" type="Control" unique_id=1509164618 node_paths=PackedStringArray("_main_menu", "_options_menu", "_multiplayer_menu", "_lobby_menu", "_credits_menu", "_mod_menu")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +23,7 @@ _options_menu = NodePath("OptionsMenu")
 _multiplayer_menu = NodePath("MultiplayerMenu")
 _lobby_menu = NodePath("LobbyMenu")
 _credits_menu = NodePath("CreditsMenu")
+_mod_menu = NodePath("ModMenu")
 
 [node name="MainMenu" parent="." unique_id=1990679934 instance=ExtResource("2_2jbkh")]
 layout_mode = 1
@@ -43,6 +45,10 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
+[node name="ModMenu" parent="." instance=ExtResource("8_mod1")]
+visible = false
+layout_mode = 1
+
 [node name="MusicPlayer" parent="." unique_id=2082714743 instance=ExtResource("6_lts1m")]
 layout_mode = 1
 anchors_preset = 1
@@ -54,9 +60,11 @@ grow_horizontal = 0
 
 [connection signal="credits_button_pressed" from="MainMenu" to="." method="_on_main_menu_credits_button_pressed"]
 [connection signal="multiplayer_button_pressed" from="MainMenu" to="." method="_on_main_menu_multiplayer_button_pressed"]
+[connection signal="mod_button_pressed" from="MainMenu" to="." method="_on_main_menu_mod_button_pressed"]
 [connection signal="new_game_button_pressed" from="MainMenu" to="." method="_on_main_menu_new_game_button_pressed"]
 [connection signal="options_button_pressed" from="MainMenu" to="." method="_on_main_menu_options_button_pressed"]
 [connection signal="back_button_pressed" from="OptionsMenu" to="." method="_on_options_menu_back_button_pressed"]
 [connection signal="back_button_pressed" from="MultiplayerMenu" to="." method="_on_multiplayer_menu_back_button_pressed"]
 [connection signal="back_button_pressed" from="LobbyMenu" to="." method="_on_lobby_menu_back_button_pressed"]
 [connection signal="close_requested" from="CreditsMenu" to="." method="_on_credits_menu_close_requested"]
+[connection signal="back_button_pressed" from="ModMenu" to="." method="_on_mod_menu_back_button_pressed"]
