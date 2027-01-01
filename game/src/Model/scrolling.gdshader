@@ -4,10 +4,10 @@ shader_type spatial;
 // (e.g. tank tracks) are rendered correctly
 render_mode cull_disabled, depth_prepass_alpha;
 
-uniform sampler2D scroll_texture_diffuse[32] : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D scroll_texture_diffuse[32] : filter_linear_mipmap, repeat_enable;
 uniform float scroll_factor[32];
 
-instance uniform uint scroll_tex_index_diffuse;
+instance uniform int scroll_tex_index_diffuse;
 instance uniform float scroll_speed;
 
 void fragment() {

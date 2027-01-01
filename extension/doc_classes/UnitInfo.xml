@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="UnitInfo" inherits="Resource" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		The data needed to display a single military unit on the map: the actor models to instantiate (with an optional mount), the flag to display, the map position and rotation, and the country's unit colors.
+	</brief_description>
+	<description>
+	</description>
+	<tutorials>
+	</tutorials>
+	<members>
+		<member name="culture" type="String" setter="set_culture" getter="get_culture" default="&quot;&quot;">
+		</member>
+		<member name="flag_floating" type="bool" setter="set_flag_floating" getter="get_flag_floating" default="false">
+		</member>
+		<member name="flag_index" type="int" setter="set_flag_index" getter="get_flag_index" default="0">
+		</member>
+		<member name="model" type="ActorModel" setter="set_model" getter="get_model">
+		</member>
+		<member name="mount_attach_node" type="String" setter="set_mount_attach_node" getter="get_mount_attach_node" default="&quot;&quot;">
+		</member>
+		<member name="mount_model" type="ActorModel" setter="set_mount_model" getter="get_mount_model">
+		</member>
+		<member name="position" type="Vector2" setter="set_position" getter="get_position" default="Vector2(0, 0)">
+		</member>
+		<member name="primary_colour" type="Color" setter="set_primary_colour" getter="get_primary_colour" default="Color(0, 0, 0, 1)">
+		</member>
+		<member name="rotation" type="float" setter="set_rotation" getter="get_rotation" default="0.0">
+		</member>
+		<member name="secondary_colour" type="Color" setter="set_secondary_colour" getter="get_secondary_colour" default="Color(0, 0, 0, 1)">
+		</member>
+		<member name="tertiary_colour" type="Color" setter="set_tertiary_colour" getter="get_tertiary_colour" default="Color(0, 0, 0, 1)">
+		</member>
+	</members>
+</class>

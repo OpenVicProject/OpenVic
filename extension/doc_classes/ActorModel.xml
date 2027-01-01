@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="ActorModel" inherits="Resource" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		The model data for a single GFX actor: the XAC file to load, the scale to apply, the animations to play, and any sub-models to attach to it.
+	</brief_description>
+	<description>
+	</description>
+	<tutorials>
+	</tutorials>
+	<members>
+		<member name="attachments" type="ActorAttachment[]" setter="set_attachments" getter="get_attachments" default="[]">
+		</member>
+		<member name="attack_animation" type="ActorAnimation" setter="set_attack_animation" getter="get_attack_animation">
+		</member>
+		<member name="file" type="String" setter="set_file" getter="get_file" default="&quot;&quot;">
+		</member>
+		<member name="idle_animation" type="ActorAnimation" setter="set_idle_animation" getter="get_idle_animation">
+		</member>
+		<member name="move_animation" type="ActorAnimation" setter="set_move_animation" getter="get_move_animation">
+		</member>
+		<member name="scale" type="float" setter="set_scale" getter="get_scale" default="1.0">
+		</member>
+	</members>
+</class>

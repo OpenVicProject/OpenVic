@@ -101,6 +101,19 @@ func _ready() -> void:
 		return
 	_map_shader_material = map_material
 
+	var unit_light := get_node_or_null("DirectionalLight3D") as DirectionalLight3D
+	if unit_light:
+		unit_light.light_energy = 1.9
+		var travel_dir := Vector3(
+			-0.45,
+			-0.72,
+			-0.52,
+		).normalized() # down, away from camera, screen-left
+		var back_axis := -travel_dir # light's local +Z points back towards its source
+		var right_axis := Vector3.UP.cross(back_axis).normalized()
+		var up_axis := back_axis.cross(right_axis)
+		unit_light.basis = Basis(right_axis, up_axis, back_axis)
+
 	if not _map_mesh_instance.mesh is MapMesh:
 		push_error(
 			"Invalid map mesh class: ",

@@ -91,7 +91,15 @@ func _ready() -> void:
 		var billboard_scale: float = billboard[scale_key]
 		var no_of_frames: int = billboard[no_of_frames_key]
 
-		var texture: ImageTexture = AssetManager.get_texture(texture_name)
+		var source_image: Image = AssetManager.get_image(texture_name)
+		if source_image == null:
+			push_error("Texture for billboard \"", billboard_name, "\" was null!")
+			continue
+		var decoded_image: Image = source_image.duplicate()
+		if decoded_image.get_format() != Image.FORMAT_RGBA8:
+			decoded_image.convert(Image.FORMAT_RGBA8)
+		decoded_image.srgb_to_linear()
+		var texture: ImageTexture = ImageTexture.create_from_image(decoded_image)
 		if texture == null:
 			push_error("Texture for billboard \"", billboard_name, "\" was null!")
 			continue

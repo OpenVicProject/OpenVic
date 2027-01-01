@@ -8,7 +8,7 @@ render_mode unshaded, depth_test_disabled;
 // Of these, only 4 are actually used
 const uint BILLBOARD_COUNT = 4u;
 
-uniform sampler2D billboards[BILLBOARD_COUNT] : source_color;
+uniform sampler2D billboards[BILLBOARD_COUNT];
 uniform uint numframes[BILLBOARD_COUNT];
 uniform vec2 sizes[BILLBOARD_COUNT];
 

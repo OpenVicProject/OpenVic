@@ -7,14 +7,16 @@ uniform uvec2 flag_dims;
 uniform sampler2D texture_flag_sheet_diffuse : source_color;
 uniform sampler2D texture_normal : hint_normal;
 
-instance uniform uint flag_index;
+instance uniform int flag_index;
+
+uniform float normal_contrast : hint_range(1.0, 4.0) = 2.0;
 
 const float normal_scroll_speed = 0.3;
 
-// Scroll the Normal map, but leave the albedo alone
+// Scroll the Normal map
 void fragment() {
 	uvec2 flag_sheet_dims = uvec2(textureSize(texture_flag_sheet_diffuse, 0));
-	uint scaled_index = flag_index * flag_dims.x;
+	uint scaled_index = uint(flag_index) * flag_dims.x;
 
 	uvec2 flag_pos = uvec2(scaled_index % flag_sheet_dims.x, scaled_index / flag_sheet_dims.x * flag_dims.y);
 
@@ -25,5 +27,10 @@ void fragment() {
 	vec2 normal_uv = UV;
 	normal_uv.x -= TIME * normal_scroll_speed;
 
-	NORMAL_MAP = texture(texture_normal, normal_uv).rgb;
+	vec3 normal_encoded = texture(texture_normal, normal_uv).rgb;
+	normal_encoded.xy = (normal_encoded.xy - 0.5) * normal_contrast + 0.5;
+	NORMAL_MAP = normal_encoded;
+
+	float fold_illumination = clamp(normal_encoded.z * 2.0 - 1.0, 0.0, 1.0);
+	ALBEDO *= mix(0.7, 1.0, fold_illumination);
 }
